@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Post Generator — Instant Real Estate Creatives</title>
+    <meta name="description" content="Generate professional, ready-to-share real estate marketing creatives in seconds by filling only 4 fields. Automatic branding, verified badges, and contact lines.">
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="brand-logo-container">
+            <div class="logo-badge">✦</div>
+            <div class="brand-title">Property<span>Creative</span> AI</div>
+        </div>
+        <div class="nav-actions">
+            <span class="badge-tag">
+                <span>✓</span> Auto-Branding Enabled
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="app-container">
+
+        <!-- Left Column: 4-Field Input Form -->
+        <section class="editor-panel">
+            <div class="panel-header">
+                <h1 class="panel-title">
+                    <span>🏡</span> Property Details
+                </h1>
+                <p class="panel-subtitle">
+                    Enter only 4 fields below. Our engine automatically adds high-end branding, layout hierarchy, and contact lines.
+                </p>
+            </div>
+
+            <!-- Quick-Fill Samples -->
+            <div class="samples-bar">
+                <span class="samples-label">⚡ Quick Fill Samples</span>
+                <div class="samples-chips" id="sampleChips">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Form with 4 Required Fields -->
+            <form id="propertyForm" class="property-form" novalidate>
+
+                <!-- Field 1: Property & Type -->
+                <div class="form-group">
+                    <div class="form-label-row">
+                        <label for="propertyInput" class="form-label">
+                            <span class="field-number">1</span> Property & Type
+                        </label>
+                        <span class="char-counter" id="propertyInputCount">0</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="propertyInput"
+                            class="form-input"
+                            placeholder="e.g. 4 BHK Luxury Villa, Ansal Golf City"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="propertyError">Please enter the property name & type</span>
+                </div>
+
+                <!-- Field 2: Location -->
+                <div class="form-group">
+                    <div class="form-label-row">
+                        <label for="locationInput" class="form-label">
+                            <span class="field-number">2</span> Location
+                        </label>
+                        <span class="char-counter" id="locationInputCount">0</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="locationInput"
+                            class="form-input"
+                            placeholder="e.g. Sushant Golf City, Lucknow"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="locationError">Please enter the location</span>
+                </div>
+
+                <!-- Field 3: Price -->
+                <div class="form-group">
+                    <div class="form-label-row">
+                        <label for="priceInput" class="form-label">
+                            <span class="field-number">3</span> Price
+                        </label>
+                        <span class="char-counter" id="priceInputCount">0</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="priceInput"
+                            class="form-input"
+                            placeholder="e.g. ₹2.5 Cr onwards"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="priceError">Please enter the price</span>
+                </div>
+
+                <!-- Field 4: Highlights -->
+                <div class="form-group">
+                    <div class="form-label-row">
+                        <label for="highlightsInput" class="form-label">
+                            <span class="field-number">4</span> Highlights
+                        </label>
+                        <span class="char-counter" id="highlightsInputCount">0</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <span class="input-icon" style="top: 14px; transform: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </span>
+                        <textarea
+                            id="highlightsInput"
+                            class="form-textarea"
+                            placeholder="e.g. 3000 sq.ft · Corner plot · Ready to move · Vastu Compliant"
+                            required
+                        ></textarea>
+                    </div>
+                    <span class="error-message" id="highlightsError">Please enter key property highlights</span>
+                </div>
+
+                <!-- Auto-Branding Notice -->
+                <div class="auto-branding-banner">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <div class="auto-branding-text">
+                        <strong>Auto-Branded:</strong> Luxury logo crest, verified badge, RERA tag, contact line, and QR code are added automatically.
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="submit" id="generateBtn" class="btn-primary">
+                        <span>✨</span> Generate Post
+                    </button>
+                    <button type="button" id="resetBtn" class="btn-secondary" title="Clear Form">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                        Clear
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Right Column: Live Interactive Preview & Export Options -->
+        <section class="preview-panel">
+
+            <!-- Toolbar (Theme & Aspect Ratio Options) -->
+            <div class="preview-toolbar">
+                <div class="toolbar-group">
+                    <span class="toolbar-label">Theme:</span>
+                    <div class="theme-selector" id="themeSelector">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <div class="toolbar-group">
+                    <span class="toolbar-label">Format:</span>
+                    <div class="ratio-selector" id="ratioSelector">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Preview Viewport -->
+            <div class="preview-stage">
+                <div class="canvas-viewport" id="canvasContainer">
+                    <!-- Dynamic HTML5 Canvas Rendered Here -->
+                </div>
+            </div>
+
+            <!-- Export & Social Share Strip -->
+            <div class="export-toolbar">
+                <div class="export-info">
+                    <span class="export-title">Ready to Share</span>
+                    <span class="export-subtitle">High-resolution export for WhatsApp, Instagram, or Print</span>
+                </div>
+                <div class="export-buttons">
+                    <button type="button" id="shareWhatsAppBtn" class="btn-export btn-export-primary" title="Share directly on WhatsApp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.477-.15-.678.15-.2.3-.777.98-.953 1.18-.176.2-.352.226-.653.076-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.2-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.634-.929-2.238-.244-.588-.493-.508-.678-.518l-.578-.01c-.2 0-.527.075-.803.376s-1.054 1.03-1.054 2.512c0 1.482 1.079 2.913 1.23 3.114.15.2 2.124 3.243 5.145 4.549.719.311 1.28.497 1.718.636.722.23 1.378.198 1.898.12.579-.087 1.78-.728 2.031-1.43.251-.703.251-1.305.176-1.43-.075-.125-.276-.201-.577-.351zM12.04 2C6.516 2 2.023 6.49 2.023 12.01c0 1.763.46 3.486 1.332 5.004L2 22l5.127-1.343c1.464.798 3.11 1.22 4.913 1.22 5.523 0 10.016-4.49 10.016-10.01C22.056 6.49 17.563 2 12.04 2z"/></svg>
+                        <span>Share on WhatsApp</span>
+                    </button>
+                    <button type="button" id="copyClipboardBtn" class="btn-export btn-export-copy" title="Copy image to paste in chats">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span>Copy</span>
+                    </button>
+                    <button type="button" id="downloadPngBtn" class="btn-export btn-export-download" title="Download 2x Retina PNG">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        <span>Download PNG</span>
+                    </button>
+                    <button type="button" id="downloadJpgBtn" class="btn-export btn-export-copy" title="Download Compressed JPG">
+                        <span>JPG</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification Hub -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/icons.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/canvas-renderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
